@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 20th Birthday! 🎀</title>
+  <style>
+    :root {
+      --bg-pink-1: #fff0f6;
+      --bg-pink-2: #ffd6e7;
+      --bg-pink-3: #ffadd2;
+      --pink-main: #ff66a3;
+      --pink-dark: #d63384;
+      --pink-soft: #ffe6f0;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: 'Segoe UI', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+      background: radial-gradient(circle at top, var(--bg-pink-1), var(--bg-pink-2), var(--bg-pink-3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: #6b1d45;
+    }
+
+    /* Dekorasi Hati & Kilau Melayang */
+    .bg-decorations {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -30px;
+      font-size: 18px;
+      opacity: 0.45;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.5; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Canvas Kembang Api & Letusan */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    /* Layar / Tahapan */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 600px;
+      padding: 20px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .stage.active {
+      display: flex;
+      animation: fadeInScale 0.45s ease forwards;
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, #ff7eb3, #ff4d94);
+      color: white;
+      border: none;
+      padding: 13px 34px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 77, 148, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-pink:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 24px rgba(255, 77, 148, 0.45);
+    }
+
+    /* ================= TAHAP 1: KOTAK KARDUS PINK ================= */
+    .gift-wrapper {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .gift-label-tag {
+      background: #ffffff;
+      border: 3px solid #ff85b8;
+      color: var(--pink-dark);
+      padding: 12px 22px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 20px rgba(214, 51, 132, 0.16);
+      position: relative;
+    }
+
+    .gift-label-tag::after {
+      content: '🎀';
+      position: absolute;
+      top: -14px;
+      right: -10px;
+      font-size: 1.4rem;
+    }
+
+    .cardboard-box {
+      position: relative;
+      width: 230px;
+      height: 200px;
+    }
+
+    .box-lid {
+      position: absolute;
+      top: 0;
+      left: -10px;
+      width: 250px;
+      height: 52px;
+      background: linear-gradient(180deg, #ff9ec7, #ff7ab2);
+      border: 3px solid #e04f8a;
+      border-radius: 14px;
+      z-index: 3;
+      box-shadow: 0 6px 12px rgba(180, 40, 100, 0.2);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .box-bow {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 46px;
+      filter: drop-shadow(0 4px 6px rgba(180, 40, 100, 0.25));
+      z-index: 4;
+      transition: transform 0.45s ease, opacity 0.4s ease;
+    }
+
+    .box-body {
+      position: absolute;
+      top: 46px;
+      left: 0;
+      width: 230px;
+      height: 154px;
+      background: linear-gradient(180deg, #ffb6d5, #ff8fc0);
+      border: 3px solid #e04f8a;
+      border-top: none;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 18px 30px rgba(214, 51, 132, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .box-ribbon-v {
+      position: absolute;
+      width: 34px;
+      height: 100%;
+      background: linear-gradient(90deg, #ff4d94, #ff75ad, #ff4d94);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .box-lid .box-ribbon-v {
+      border-radius: 4px;
+    }
+
+    .box-sticker {
+      position: relative;
+      z-index: 2;
+      background: #fff5f9;
+      border: 2px dashed #ff5c9e;
+      border-radius: 50%;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .shake-box {
+      animation: boxShake 0.35s ease;
+    }
+
+    @keyframes boxShake {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-6deg) scale(1.04); }
+      50% { transform: rotate(6deg) scale(1.06); }
+      75% { transform: rotate(-4deg) scale(1.03); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .box-opened .box-lid {
+      transform: translateY(-75px) rotate(-18deg);
+      opacity: 0;
+    }
+
+    .box-opened .box-bow {
+      transform: translate(-50%, -95px) scale(1.3);
+      opacity: 0;
+    }
+
+    /* ================= TAHAP 2: GAME LETUSKAN 5 BALON BERGERAK ================= */
+    .balloon-title {
+      background: #ffffff;
+      border: 3px solid #ff85b8;
+      color: var(--pink-dark);
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 18px rgba(214, 51, 132, 0.16);
+    }
+
+    .balloon-arena {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 2px dashed #ff99c2;
+      overflow: hidden;
+    }
+
+    .game-balloon {
+      position: absolute;
+      width: 66px;
+      height: 80px;
+      border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+      cursor: pointer;
+      box-shadow: inset -8px -10px 16px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(214, 51, 132, 0.22);
+      transition: transform 0.12s ease;
+      will-change: left, top, transform;
+    }
+
+    .game-balloon::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 15px;
+      width: 14px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 50%;
+      transform: rotate(25deg);
+    }
+
+    .game-balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      width: 2px;
+      height: 24px;
+      background: rgba(180, 60, 110, 0.5);
+    }
+
+    /* ================= TAHAP 3: TOMBOL "INGIN" LARI-LARI ================= */
+    .tease-card {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      height: 360px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 3px solid #ff99c2;
+      border-radius: 28px;
+      padding: 28px 20px;
+      box-shadow: 0 15px 35px rgba(214, 51, 132, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .tease-card h2 {
+      font-size: 1.55rem;
+      color: var(--pink-dark);
+      margin-top: 24px;
+    }
+
+    #runawayBtn {
+      position: absolute;
+      top: 185px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      transition: top 0.2s cubic-bezier(0.22, 1, 0.36, 1), left 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ================= TAHAP 4: BALON PENUTUP 1 DETIK ================= */
+    .big-reveal-balloon {
+      width: 220px;
+      height: 265px;
+      background: radial-gradient(circle at 30% 30%, #ffb3d9, #ff4d94);
+      border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+      box-shadow: inset -16px -20px 30px rgba(160, 20, 80, 0.25), 0 20px 45px rgba(255, 77, 148, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      animation: swellBalloon 1s ease-in forwards;
+    }
+
+    .big-reveal-balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -55px;
+      left: 50%;
+      width: 3px;
+      height: 55px;
+      background: #d63384;
+    }
+
+    @keyframes swellBalloon {
+      0% { transform: scale(0.7); }
+      75% { transform: scale(1.12); }
+      100% { transform: scale(1.25); }
+    }
+
+    /* ================= TAHAP 5: KUE BESAR + FOTO 1:1 + LILIN 20 + BUBBLE ================= */
+    .reveal-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      position: relative;
+      z-index: 15;
+    }
+
+    .cake-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      animation: popReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+
+    .cake-wrapper.vanish {
+      transform: scale(0.25) rotate(8deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cake-stage-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .cake-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 375px;
+    }
+
+    /* Bubble balon di sisi kue */
+    .side-balloon-bubble {
+      position: absolute;
+      right: -12px;
+      top: 18%;
+      background: linear-gradient(145deg, #ffffff, #ffe0ee);
+      border: 3px solid #ff66a3;
+      color: var(--pink-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 14px 16px;
+      border-radius: 26px;
+      max-width: 145px;
+      line-height: 1.3;
+      box-shadow: 0 10px 24px rgba(214, 51, 132, 0.24);
+      z-index: 12;
+      animation: bubbleFloat 2.2s ease-in-out infinite alternate;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .side-balloon-bubble::before {
+      content: '';
+      position: absolute;
+      left: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      border-right: 10px solid #ff66a3;
+    }
+
+    .side-balloon-bubble.hide {
+      opacity: 0;
+      transform: scale(0.7);
+      pointer-events: none;
+    }
+
+    @keyframes bubbleFloat {
+      from { transform: translateY(-5px); }
+      to { transform: translateY(5px); }
+    }
+
+    /* Lilin Angka 20 */
+    .candles-20 {
+      display: flex;
+      gap: 16px;
+      margin-bottom: -10px;
+      z-index: 8;
+      cursor: pointer;
+    }
+
+    .candle-digit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .flame {
+      width: 18px;
+      height: 28px;
+      background: radial-gradient(circle at 50% 70%, #fff7ae, #ffae00 60%, #ff4500 100%);
+      border-radius: 50% 50% 35% 35%;
+      box-shadow: 0 0 18px #ffbe0b, 0 0 32px #ff758f;
+      animation: flicker 0.18s infinite alternate;
+      transform-origin: bottom center;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .flame.blown-out {
+      opacity: 0;
+      transform: scale(0.1);
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-3deg); }
+      100% { transform: scale(1.08, 0.94) rotate(3deg); }
+    }
+
+    .wick {
+      width: 3px;
+      height: 8px;
+      background: #4a2535;
+      border-radius: 2px;
+    }
+
+    .number-body {
+      font-size: 3.3rem;
+      font-weight: 900;
+      line-height: 1;
+      color: #ff4d94;
+      background: linear-gradient(180deg, #ff85b8, #ff3385);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 0 #fff) drop-shadow(0 6px 10px rgba(214, 51, 132, 0.3));
+    }
+
+    /* Kue Besar untuk Foto 1:1 */
+    .birthday-cake {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(180deg, #fff5f9 0%, #ffd6e7 45%, #ff9ec7 100%);
+      border: 4px solid #ff7ab2;
+      border-radius: 32px 32px 24px 24px;
+      padding: 26px 22px 24px 22px;
+      box-shadow: 0 22px 48px rgba(214, 51, 132, 0.32);
+    }
+
+    .cake-icing {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 24px;
+      background: #ffffff;
+      border-radius: 28px 28px 14px 14px;
+      box-shadow: 0 4px 10px rgba(255, 102, 163, 0.18);
+    }
+
+    .cake-icing::before {
+      content: '🍓 🎀 🍒 🎀 🍓';
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.25rem;
+      white-space: nowrap;
+    }
+
+    .cake-photo-slot {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 22px;
+      border: 3px solid #ff85b8;
+      box-shadow: inset 0 2px 8px rgba(214, 51, 132, 0.12), 0 8px 20px rgba(214, 51, 132, 0.18);
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .cake-photo-slot img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .cake-ribbon-band {
+      margin-top: 14px;
+      background: linear-gradient(90deg, #ff4d94, #ff7eb3, #ff4d94);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(214, 51, 132, 0.25);
+    }
+
+    .cake-plate {
+      width: 106%;
+      max-width: 405px;
+      height: 18px;
+      background: linear-gradient(180deg, #ffffff, #ffe0ed);
+      border: 3px solid #ff99c2;
+      border-radius: 999px;
+      margin-top: -4px;
+      box-shadow: 0 10px 22px rgba(214, 51, 132, 0.22);
+    }
+
+    @keyframes popReveal {
+      from { transform: scale(0.4) rotate(-6deg); opacity: 0; }
+      to { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .limit-message {
+      display: none;
+      background: rgba(255, 255, 255, 0.9);
+      border: 3px solid #ff85b8;
+      color: var(--pink-dark);
+      padding: 22px 30px;
+      border-radius: 26px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      box-shadow: 0 15px 35px rgba(214, 51, 132, 0.22);
+      animation: fadeInScale 0.45s ease forwards;
+    }
+
+    .limit-message.show {
+      display: block;
+    }
+
+    .celebration-balloon {
+      position: fixed;
+      bottom: -100px;
+      width: 46px;
+      height: 56px;
+      border-radius: 50%;
+      z-index: 12;
+      pointer-events: none;
+      opacity: 0.88;
+      animation: riseBalloon linear forwards;
+    }
+
+    .celebration-balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      width: 1.5px;
+      height: 24px;
+      background: rgba(214, 51, 132, 0.5);
+    }
+
+    @keyframes riseBalloon {
+      0% { transform: translateY(0) translateX(0); }
+      50% { transform: translateY(-55vh) translateX(18px); }
+      100% { transform: translateY(-120vh) translateX(-12px); }
+    }
+
+    @media (max-width: 540px) {
+      .side-balloon-bubble {
+        right: 4px;
+        top: 6px;
+        max-width: 125px;
+        font-size: 0.78rem;
+        padding: 10px 12px;
+      }
+      .side-balloon-bubble::before {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-decorations" id="bgDecorations"></div>
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- TAHAP 1: KOTAK KARDUS PINK (20X KLIK TANPA PROGRES) -->
+  <section class="stage active" id="stageBox">
+    <div class="gift-wrapper" id="giftBoxTrigger">
+      <div class="gift-label-tag">happy birthday zazap cewek ohyul, this for you</div>
+
+      <div class="cardboard-box" id="cardboardBox">
+        <div class="box-bow">🎀</div>
+        <div class="box-lid">
+          <div class="box-ribbon-v"></div>
+        </div>
+        <div class="box-body">
+          <div class="box-ribbon-v"></div>
+          <div class="box-sticker">🎁</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAHAP 2: GAME 5 BALON BERGERAK (5X KLIK PER BALON) -->
+  <section class="stage" id="stageGame">
+    <div class="balloon-title">letuskan balonnya, jangan males</div>
+    <div class="balloon-arena" id="balloonArena"></div>
+  </section>
+
+  <!-- TAHAP 3: TOMBOL "INGIN" LARI-LARI 10X -->
+  <section class="stage" id="stageTease">
+    <div class="tease-card" id="teaseArea">
+      <h2>Ingin lihat hadiahnya? 🤭</h2>
+      <button class="btn-pink" id="runawayBtn">Ingin</button>
+    </div>
+  </section>
+
+  <!-- TAHAP 4: BALON PENUTUP 1 DETIK -->
+  <section class="stage" id="stageOneSecondBalloon">
+    <div class="big-reveal-balloon" id="bigBalloon">🎈</div>
+  </section>
+
+  <!-- TAHAP 5: KUE BESAR + FOTO 1:1 + LILIN 20 + BUBBLE -->
+  <section class="stage" id="stageReveal">
+    <div class="reveal-container">
+      <div class="cake-wrapper" id="cakeWrapper">
+        <div class="cake-stage-row">
+          <div class="cake-column">
+            <div class="candles-20" id="candles20">
+              <div class="candle-digit">
+                <div class="flame" id="flame1"></div>
+                <div class="wick"></div>
+                <div class="number-body">2</div>
+              </div>
+              <div class="candle-digit">
+                <div class="flame" id="flame2"></div>
+                <div class="wick"></div>
+                <div class="number-body">0</div>
+              </div>
+            </div>
+
+            <div class="birthday-cake">
+              <div class="cake-icing"></div>
+              <div class="cake-photo-slot">
+                <img id="finalPhoto" src="aset/aibzaza.jpeg" alt="Hadiah Ulang Tahun" />
+              </div>
+              <div class="cake-ribbon-band">Happy 20th Birthday! 🥳💖</div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+
+          <div class="side-balloon-bubble" id="sideBubble">🎈 klik lilin buat tiup lilin</div>
+        </div>
+      </div>
+
+      <div class="limit-message" id="limitMessage">yah kuenya udah limit</div>
+    </div>
+  </section>
+
+  <script>
+    const stages = {
+      box: document.getElementById('stageBox'),
+      game: document.getElementById('stageGame'),
+      tease: document.getElementById('stageTease'),
+      oneSec: document.getElementById('stageOneSecondBalloon'),
+      reveal: document.getElementById('stageReveal')
+    };
+
+    const finalPhoto = document.getElementById('finalPhoto');
+    finalPhoto.onerror = function () {
+      if (this.src.endsWith('.jpg')) {
+        this.src = 'aset/aibzaza.png';
+      } else if (this.src.endsWith('.png')) {
+        this.src = 'aset/aibzaza.jpeg';
+      }
+    };
+
+    function showStage(stageKey) {
+      Object.values(stages).forEach(s => s.classList.remove('active'));
+      stages[stageKey].classList.add('active');
+    }
+
+    (function initBackgroundHearts() {
+      const container = document.getElementById('bgDecorations');
+      const icons = ['💗', '💖', '✨', '🌸', '🎀'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-heart';
+        el.textContent = icons[i % icons.length];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = (7 + Math.random() * 7) + 's';
+        el.style.animationDelay = (Math.random() * 6) + 's';
+        el.style.fontSize = (14 + Math.random() * 14) + 'px';
+        container.appendChild(el);
+      }
+    })();
+
+    /* ================= ENGINE SFX (WEB AUDIO API) ================= */
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function ensureAudio() {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playBoxTapSound(step) {
+      ensureAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      const baseFreq = 220 + step * 16;
+      osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.35, audioCtx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.28, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.095);
+    }
+
+    function playBoxOpenSound() {
+      ensureAudio();
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        const t = audioCtx.currentTime + idx * 0.07;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.22, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.26);
+      });
+    }
+
+    // SFX "bip bip" saat klik balon kurang dari 5x
+    function playBipBipSound() {
+      ensureAudio();
+      [0, 0.11].forEach((offset, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square';
+        const t = audioCtx.currentTime + offset;
+        const freq = i === 0 ? 740 : 880;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.11, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.08);
+      });
+    }
+
+    // SFX "duar" saat balon meletus di klik ke-5
+    function playDuarSound() {
+      ensureAudio();
+
+      // Dentuman bass rendah ("du-")
+      const osc = audioCtx.createOscillator();
+      const oscGain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(190, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(38, audioCtx.currentTime + 0.32);
+      oscGain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.34);
+      osc.connect(oscGain);
+      oscGain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.35);
+
+      // Ledakan noise ("-ar")
+      const bufferSize = audioCtx.sampleRate * 0.28;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1400, audioCtx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + 0.28);
+
+      const nGain = audioCtx.createGain();
+      nGain.gain.setValueAtTime(0.42, audioCtx.currentTime);
+      nGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+
+      noise.connect(filter);
+      filter.connect(nGain);
+      nGain.connect(audioCtx.destination);
+      noise.start();
+    }
+
+    function playPopSound(pitch = 620) {
+      ensureAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(pitch, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(95, audioCtx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.15);
+    }
+
+    function playWhooshSound() {
+      ensureAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(620, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(260, audioCtx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.15);
+    }
+
+    function playRevealFanfare() {
+      ensureAudio();
+      const melody = [523.25, 523.25, 587.33, 523.25, 698.46, 659.25];
+      const times = [0, 0.16, 0.32, 0.52, 0.72, 0.94];
+      melody.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        const t = audioCtx.currentTime + times[i];
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.24, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.3);
+      });
+    }
+
+    function playBlowSound() {
+      ensureAudio();
+      const bufferSize = audioCtx.sampleRate * 0.35;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(900, audioCtx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.35);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.32, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start();
+    }
+
+    /* ================= TAHAP 1: KOTAK KARDUS 20X KLIK ================= */
+    const giftBoxTrigger = document.getElementById('giftBoxTrigger');
+    const cardboardBox = document.getElementById('cardboardBox');
+    let boxClicks = 0;
+    const TARGET_BOX_CLICKS = 20;
+
+    giftBoxTrigger.addEventListener('click', () => {
+      if (boxClicks >= TARGET_BOX_CLICKS) return;
+      boxClicks++;
+      playBoxTapSound(boxClicks);
+
+      cardboardBox.classList.remove('shake-box');
+      void cardboardBox.offsetWidth;
+      cardboardBox.classList.add('shake-box');
+
+      if (boxClicks === TARGET_BOX_CLICKS) {
+        playBoxOpenSound();
+        cardboardBox.classList.add('box-opened');
+        spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 35);
+        setTimeout(() => {
+          showStage('game');
+          initBalloonGame();
+        }, 650);
+      }
+    });
+
+    /* ================= TAHAP 2: GAME 5 BALON BERGERAK TERUS ================= */
+    const balloonArena = document.getElementById('balloonArena');
+    let poppedBalloons = 0;
+    const TOTAL_BALLOONS = 5;
+    const CLICKS_TO_POP = 5;
+    let movingBalloons = [];
+    let balloonAnimId = null;
+
+    function initBalloonGame() {
+      balloonArena.innerHTML = '';
+      poppedBalloons = 0;
+      movingBalloons = [];
+
+      const colors = [
+        'radial-gradient(circle at 30% 30%, #ff99c8, #ff4d94)',
+        'radial-gradient(circle at 30% 30%, #ffc2d1, #fb6f92)',
+        'radial-gradient(circle at 30% 30%, #e0aaff, #c77dff)',
+        'radial-gradient(circle at 30% 30%, #ffccd5, #ff758f)',
+        'radial-gradient(circle at 30% 30%, #ffd6a5, #ff9ebb)'
+      ];
+
+      const arenaW = balloonArena.clientWidth || 340;
+      const arenaH = balloonArena.clientHeight || 410;
+
+      for (let i = 0; i < TOTAL_BALLOONS; i++) {
+        const el = document.createElement('div');
+        el.className = 'game-balloon';
+        el.style.background = colors[i];
+        balloonArena.appendChild(el);
+
+        const obj = {
+          el,
+          x: 20 + Math.random() * Math.max(40, arenaW - 95),
+          y: 20 + Math.random() * Math.max(40, arenaH - 115),
+          vx: (Math.random() < 0.5 ? -1 : 1) * (2.2 + Math.random() * 1.4),
+          vy: (Math.random() < 0.5 ? -1 : 1) * (2.2 + Math.random() * 1.4),
+          hits: 0,
+          popped: false
+        };
+
+        el.style.left = obj.x + 'px';
+        el.style.top = obj.y + 'px';
+
+        el.addEventListener('click', (e) => {
+          if (obj.popped) return;
+          obj.hits++;
+
+          if (obj.hits < CLICKS_TO_POP) {
+            playBipBipSound();
+            el.style.transform = `scale(${1 + obj.hits * 0.07})`;
+            spawnBurst(e.clientX, e.clientY, 6);
+          } else {
+            obj.popped = true;
+            playDuarSound();
+            spawnBurst(e.clientX, e.clientY, 36);
+            el.remove();
+            poppedBalloons++;
+
+            if (poppedBalloons === TOTAL_BALLOONS) {
+              cancelAnimationFrame(balloonAnimId);
+              setTimeout(() => {
+                showStage('tease');
+              }, 450);
+            }
+          }
+        });
+
+        movingBalloons.push(obj);
+      }
+
+      function updateBalloons() {
+        const w = balloonArena.clientWidth;
+        const h = balloonArena.clientHeight;
+
+        movingBalloons.forEach(b => {
+          if (b.popped) return;
+          b.x += b.vx;
+          b.y += b.vy;
+
+          if (b.x <= 4) {
+            b.x = 4;
+            b.vx = Math.abs(b.vx);
+          } else if (b.x >= w - 70) {
+            b.x = w - 70;
+            b.vx = -Math.abs(b.vx);
+          }
+
+          if (b.y <= 4) {
+            b.y = 4;
+            b.vy = Math.abs(b.vy);
+          } else if (b.y >= h - 92) {
+            b.y = h - 92;
+            b.vy = -Math.abs(b.vy);
+          }
+
+          b.el.style.left = b.x + 'px';
+          b.el.style.top = b.y + 'px';
+        });
+
+        if (poppedBalloons < TOTAL_BALLOONS) {
+          balloonAnimId = requestAnimationFrame(updateBalloons);
+        }
+      }
+
+      balloonAnimId = requestAnimationFrame(updateBalloons);
+    }
+
+    /* ================= TAHAP 3: TOMBOL "INGIN" LARI-LARI 10X ================= */
+    const teaseArea = document.getElementById('teaseArea');
+    const runawayBtn = document.getElementById('runawayBtn');
+    let dodgeCount = 0;
+    const MAX_DODGES = 10;
+
+    function moveRunawayButton() {
+      if (dodgeCount >= MAX_DODGES) return;
+
+      dodgeCount++;
+      playWhooshSound();
+
+      const areaRect = teaseArea.getBoundingClientRect();
+      const btnWidth = runawayBtn.offsetWidth;
+      const btnHeight = runawayBtn.offsetHeight;
+
+      const minX = 16;
+      const maxX = Math.max(minX + 10, areaRect.width - btnWidth - 16);
+      const minY = 95;
+      const maxY = Math.max(minY + 10, areaRect.height - btnHeight - 18);
+
+      const randomX = Math.floor(Math.random() * (maxX - minX)) + minX;
+      const randomY = Math.floor(Math.random() * (maxY - minY)) + minY;
+
+      runawayBtn.style.transform = 'none';
+      runawayBtn.style.left = randomX + 'px';
+      runawayBtn.style.top = randomY + 'px';
+    }
+
+    runawayBtn.addEventListener('mouseenter', () => {
+      if (dodgeCount < MAX_DODGES) moveRunawayButton();
+    });
+
+    runawayBtn.addEventListener('click', () => {
+      if (dodgeCount < MAX_DODGES) {
+        moveRunawayButton();
+        return;
+      }
+
+      playBipBipSound();
+      showStage('oneSec');
+      setTimeout(() => {
+        const rect = document.getElementById('bigBalloon').getBoundingClientRect();
+        playDuarSound();
+        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 60);
+        showStage('reveal');
+        playRevealFanfare();
+        startFireworksAndBalloons();
+      }, 1000);
+    });
+
+    /* ================= TAHAP 5: TIUP LILIN SEKALI -> KUE HILANG ================= */
+    const candles20 = document.getElementById('candles20');
+    const flame1 = document.getElementById('flame1');
+    const flame2 = document.getElementById('flame2');
+    const sideBubble = document.getElementById('sideBubble');
+    const cakeWrapper = document.getElementById('cakeWrapper');
+    const limitMessage = document.getElementById('limitMessage');
+    let candleBlown = false;
+
+    candles20.addEventListener('click', () => {
+      if (candleBlown) return;
+      candleBlown = true;
+
+      playBlowSound();
+      flame1.classList.add('blown-out');
+      flame2.classList.add('blown-out');
+      sideBubble.classList.add('hide');
+
+      setTimeout(() => {
+        const rect = cakeWrapper.getBoundingClientRect();
+        playDuarSound();
+        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 45);
+        cakeWrapper.classList.add('vanish');
+
+        setTimeout(() => {
+          cakeWrapper.style.display = 'none';
+          limitMessage.classList.add('show');
+        }, 420);
+      }, 380);
+    });
+
+    /* ================= ENGINE PARTIKEL & KEMBANG API CANVAS ================= */
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let fireworksActive = false;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const girlyColors = ['#ff4d94', '#ff85b8', '#ffd166', '#ffffff', '#ff70a6', '#e0aaff', '#ff9ebb'];
+
+    function spawnBurst(x, y, count = 35) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+        const speed = 2 + Math.random() * 6;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.015 + Math.random() * 0.015,
+          size: 3 + Math.random() * 4,
+          color: girlyColors[Math.floor(Math.random() * girlyColors.length)]
+        });
+      }
+    }
+
+    function startFireworksAndBalloons() {
+      if (fireworksActive) return;
+      fireworksActive = true;
+
+      setInterval(() => {
+        const fxX = window.innerWidth * (0.15 + Math.random() * 0.7);
+        const fxY = window.innerHeight * (0.12 + Math.random() * 0.45);
+        spawnBurst(fxX, fxY, 45);
+        playPopSound(520 + Math.random() * 240);
+      }, 950);
+
+      setInterval(() => {
+        const b = document.createElement('div');
+        b.className = 'celebration-balloon';
+        const c1 = girlyColors[Math.floor(Math.random() * girlyColors.length)];
+        b.style.background = `radial-gradient(circle at 30% 30%, #ffffff, ${c1})`;
+        b.style.left = (5 + Math.random() * 90) + 'vw';
+        b.style.animationDuration = (4.5 + Math.random() * 3) + 's';
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 8000);
+      }, 650);
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+  </script>
+</body>
+</html>
